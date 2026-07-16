@@ -1,0 +1,8 @@
+node_modules/
+release/
+dist/
+.workbuddy/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

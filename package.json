@@ -1,0 +1,51 @@
+{
+  "name": "hy3-mahjong",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.js",
+  "description": "Vue3 + Canvas2D + Electron 单机国标麻将（功能优先占位版）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron:dev": "vite build && electron electron/main.js",
+    "pack": "vite build && electron-builder --win --x64",
+    "release": "vite build && electron-builder --win --x64 --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.9",
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.0",
+    "vite": "^5.2.0"
+  },
+  "optionalDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.0.0",
+    "electron-store": "^8.1.0"
+  },
+  "build": {
+    "appId": "com.hy3.mahjong",
+    "productName": "雀神至尊",
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "electron/icon.ico"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "H6427923",
+        "repo": "hy3-majiang"
+      }
+    ]
+  }
+}
